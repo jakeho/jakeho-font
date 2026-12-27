@@ -1,5 +1,7 @@
 # Jakeho
 
+**English** · [한국어](README.ko.md)
+
 Jakeho is a family of Korean fonts drawn from fountain pen handwriting. **Daily** captures quick notes, **Formal** uses a more deliberate hand, and **Code** brings Daily to a fixed grid for programming. All three cover the 11,172 modern Hangul syllables.
 
 [Download 0.860](https://github.com/jakeho/jakeho-font/releases/tag/0.860) · [SIL Open Font License 1.1](LICENSE) · [Build from source](#rebuild-and-verify)
