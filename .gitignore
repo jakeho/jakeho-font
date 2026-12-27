@@ -1,0 +1,29 @@
+# Local tools and caches
+/.venv/
+/tmp/
+__pycache__/
+*.py[cod]
+.DS_Store
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+.idea/
+.vscode/
+
+# Keep handwriting scans and working proofs private.
+/scans/
+/proofs/
+*.pdf
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.png
+!/output/Jakeho */Screenshots/*.png
+
+# Publish distribution archives as GitHub release assets.
+*.zip
