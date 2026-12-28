@@ -8,7 +8,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
-from . import masters
+from . import masters, upright
 from .axes import VERSION
 from .fitting import CELL as DRAWING_CELL, HANGUL
 from .spacing import decode
@@ -190,6 +190,25 @@ def output_path(family,weight=None):
     return OUT/folder/f'Jakeho{family}{suffix}.ttf'
 
 
+def build_text(family, data, variable):
+    faces = {w: decode(data[w]) for w in WEIGHTS}
+    targets = fit_text(faces, data[400])
+    vf = decode(variable)
+    if family == 'Formal':
+        chars, ops, _ = char_names(faces[400], data[400])
+        upright_targets, unused = upright.redraw(faces, chars, ops)
+        targets.update(upright_targets)
+        for font in [*faces.values(), vf]:
+            upright.remove_spare_parts(font, unused)
+    for w, face in faces.items():
+        label(face, family, w)
+        face.save(output_path(family,w))
+    masters.fit_variable(vf, faces, targets)
+    label(vf, family)
+    vf.save(output_path(family))
+    print('Jakeho', family, 'static and variable fonts built',flush=True)
+
+
 def build():
     for kind in ('Static', 'Variable'):
         (OUT/kind).mkdir(exist_ok=True, parents=True)
@@ -201,16 +220,7 @@ def build():
                 fit_code(code,weight)
                 code.save(output_path('Code',weight))
                 print('Jakeho Code', WEIGHTS[weight], 'built',flush=True)
-        faces = {w: decode(data[w]) for w in WEIGHTS}
-        targets = fit_text(faces, data[400])
-        for w, face in faces.items():
-            label(face, family, w)
-            face.save(output_path(family,w))
-        vf = decode(variable)
-        masters.fit_variable(vf, faces, targets)
-        label(vf, family)
-        vf.save(output_path(family))
-        print('Jakeho', family, 'static and variable fonts built',flush=True)
+        build_text(family, data, variable)
 
 
 def verify_approved():
@@ -255,7 +265,7 @@ def package():
         folder=f'Jakeho {VERSION} {kind}/'
         with ZipFile(archive,'w') as z:
             for name,data in items.items():
-                entry=ZipInfo(folder+name,(2026,12,27,0,0,0))
+                entry=ZipInfo(folder+name,(2026,12,28,0,0,0))
                 entry.create_system=3
                 entry.external_attr=0o100644 << 16
                 z.writestr(entry,data,compress_type=ZIP_DEFLATED,compresslevel=8)

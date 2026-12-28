@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const {readFileSync,mkdirSync}=require('node:fs');
 const assert=require('node:assert/strict');
-const out='output/Jakeho 0.860', dir=out+'/Screenshots';
+const out='output/Jakeho 0.870', dir=out+'/Screenshots';
 const renderDir=process.argv.includes('--check')?'tmp':dir;
 const fonts={D2:'sources/D2CodingLigature.ttf',Code:out+'/Static/JakehoCode-Regular.ttf',
  CodeBold:out+'/Static/JakehoCode-Bold.ttf'};
@@ -55,7 +55,7 @@ function prose(mode){
     '산들바람이 스치는 골목길마다 새로운 시선이 머뭅니다. 단락이 길어질 때 모바일 화면에서 어떻게 접히는지, 버튼과의 간격이 답답하지 않은지 살펴보세요.']:
     weights?['Will it fit?  A little more room for WWW.  0123456789','오늘 오후 3시, 서울역에서 만나요.   Hello, Seoul!']:
     ['Will it fit?  A million little things.  11:11 vs 08:28','서울의 아침, 7시 30분.  Hello, Seoul!  0123456789'];
-   const detail=weights?({Thin:100,Regular:400,Bold:700}[w]):'0.860';
+   const detail=weights?({Thin:100,Regular:400,Bold:700}[w]):'0.870';
    html+='<div class="row">'+label(w,detail)+sample(s+w,lines)+'</div>';
   }
   html+='</section>';
@@ -65,7 +65,7 @@ function prose(mode){
 }
 function code(){
  const lines=['const names = ["Jake", "서울", "한글"];','const pick = (i) => names[i] ?? "guest";','if (i >= 0 && i !== 2) {','  print(pick(i));  // 오늘의 메모','}'];
- let html=header('Jakeho Code','0.860  /  20 px  /  10 px per column');
+ let html=header('Jakeho Code','0.870  /  20 px  /  10 px per column');
  html+='<section style="--accent:#05695f">';
  for(const [font,lbl,detail] of [['Code','Regular','400'],['CodeBold','Bold','700'],['D2','D2Coding','Ligature']]){
   html+='<div class="row">'+label(lbl,detail)+sample(font,lines)+'</div>';

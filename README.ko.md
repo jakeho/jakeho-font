@@ -2,19 +2,19 @@
 
 [English](README.md) · **한국어**
 
-Jakeho는 만년필로 쓴 손글씨를 바탕으로 만든 한글 글꼴이에요. **Daily**에는 평소 메모할 때 빠르게 써 내려가는 필체를, **Formal**에는 한 자 한 자 정성 들여 쓰는 필체를 담았어요. **Code**는 Daily의 글자 모양을 살리면서 코드를 읽기 편하도록 글자 폭을 일정하게 맞췄어요. 세 글꼴 모두 현대 한글 11,172자를 지원해요.
+Jakeho는 만년필로 쓴 손글씨를 바탕으로 만든 한글 글꼴이에요. **Daily**에는 평소 메모할 때 빠르게 써 내려가는 필체를 담았어요. **Formal**은 글자 크기를 고르게 맞추고 반듯한 자형에 손글씨 특유의 획 끝을 살렸어요. **Code**는 Daily의 글자 모양을 살리면서 코드를 읽기 편하도록 글자 폭을 일정하게 맞췄어요. 세 글꼴 모두 현대 한글 11,172자를 지원해요.
 
-[0.860 다운로드](https://github.com/jakeho/jakeho-font/releases/tag/0.860) · [SIL 오픈 폰트 라이선스 1.1](LICENSE) · [소스에서 빌드하고 검증하기](#소스에서-빌드하고-검증하기)
+[0.870 다운로드](https://github.com/jakeho/jakeho-font/releases/tag/0.870) · [SIL 오픈 폰트 라이선스 1.1](LICENSE) · [소스에서 빌드하고 검증하기](#소스에서-빌드하고-검증하기)
 
-![Jakeho Daily와 Formal로 쓴 한글, 영문, 숫자](output/Jakeho%200.860/Screenshots/Letters.png)
+![Jakeho Daily와 Formal로 쓴 한글, 영문, 숫자](output/Jakeho%200.870/Screenshots/Letters.png)
 
 ## 어떤 파일을 받으면 될까요?
 
 | 다운로드 | 구성 |
 | --- | --- |
-| [Static ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.860/Jakeho-0.860-Static.zip) | 세 글꼴을 모두 쓰려면 이 파일 하나면 돼요. 굵기별로 나뉜 정적 글꼴 파일 8개가 들어 있어요. |
-| [Code ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.860/Jakeho-0.860-Code.zip) | Jakeho Code의 Regular와 Bold만 담았어요. 두 파일은 Static ZIP에도 들어 있어요. |
-| [Variable ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.860/Jakeho-0.860-Variable.zip) | Daily와 Formal의 굵기를 100부터 700까지 자유롭게 조절할 수 있는 가변 글꼴이에요. 고정폭 글꼴도 필요하면 Code ZIP을 함께 받으세요. |
+| [Static ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.870/Jakeho-0.870-Static.zip) | 세 글꼴을 모두 쓰려면 이 파일 하나면 돼요. 굵기별로 나뉜 정적 글꼴 파일 8개가 들어 있어요. |
+| [Code ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.870/Jakeho-0.870-Code.zip) | Jakeho Code의 Regular와 Bold만 담았어요. 두 파일은 Static ZIP에도 들어 있어요. |
+| [Variable ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.870/Jakeho-0.870-Variable.zip) | Daily와 Formal의 굵기를 100부터 700까지 자유롭게 조절할 수 있는 가변 글꼴이에요. 고정폭 글꼴도 필요하면 Code ZIP을 함께 받으세요. |
 
 압축을 풀고 TTF 파일을 설치한 뒤 사용하던 앱을 다시 열어 주세요. 같은 글꼴을 중복해서 설치하지 않도록 Daily와 Formal은 각각 정적 글꼴과 가변 글꼴 중 한 가지 형식만 선택하세요. 앱에서 굵기를 바꿔도 글자가 똑같이 보인다면 정적 글꼴을 써 보세요.
 
@@ -30,12 +30,12 @@ Daily와 Formal은 굵기를 바꿔도 문장 길이가 그대로예요. Jakeho 
 
 편집기에서 `liga`와 `calt`를 켜면 `=>`, `!=` 같은 연산자 조합 112가지를 한 기호로 이어서 보여 줘요. 숫자 0 가운데에 점을 표시하려면 `cv01`을 켜세요.
 
-[Thin, Regular, Bold 비교하기](output/Jakeho%200.860/Screenshots/Weights.png) · [문단으로 보기](output/Jakeho%200.860/Screenshots/Reading.png)
+[Thin, Regular, Bold 비교하기](output/Jakeho%200.870/Screenshots/Weights.png) · [문단으로 보기](output/Jakeho%200.870/Screenshots/Reading.png)
 
 <details>
 <summary>Jakeho Code의 굵기, 열 정렬, 합자 비교하기</summary>
 
-![20 px로 표시한 Jakeho Code Regular와 Bold의 열 정렬 및 연산자 합자 비교](output/Jakeho%200.860/Screenshots/Code.png)
+![20 px로 표시한 Jakeho Code Regular와 Bold의 열 정렬 및 연산자 합자 비교](output/Jakeho%200.870/Screenshots/Code.png)
 
 </details>
 
@@ -54,10 +54,10 @@ python3.12 -m venv .venv
 
 검증 스크립트는 한글 11,172자와 연산자 합자 112종을 확인해요. Code의 글자 폭이 D2Coding과 같은지, Bold의 획이 Regular보다 굵은지도 검사해요. 정적 글꼴과 가변 글꼴의 윤곽선을 비교하고 배포 파일의 구성과 라이선스도 확인해요.
 
-macOS에서는 아래 명령으로 글꼴 파일 10개의 SHA-256 해시가 [0.860 배포본의 해시](scripts/approved-0.860.sha256)와 일치하는지 확인할 수 있어요.
+macOS에서는 아래 명령으로 글꼴 파일 10개의 SHA-256 해시가 [0.870 배포본의 해시](scripts/approved-0.870.sha256)와 일치하는지 확인할 수 있어요.
 
 ~~~sh
-(cd 'output/Jakeho 0.860' && shasum -a 256 -c ../../scripts/approved-0.860.sha256)
+(cd 'output/Jakeho 0.870' && shasum -a 256 -c ../../scripts/approved-0.870.sha256)
 ~~~
 
 ## macOS에서 추가로 확인하기
@@ -72,19 +72,21 @@ NODE_PATH="$PWD/.venv/node_modules" node scripts/family_screens.js
 Apple 명령줄 도구로 굵기별 글자 간격과 Code의 열 정렬을 확인할 수 있어요. 마지막 명령은 글꼴을 새로 등록하지 않고 현재 사용자 계정에 설치된 글꼴과 배포본을 비교해요.
 
 ~~~sh
-clang -fobjc-arc -O2 -framework Foundation -framework AppKit -framework CoreText scripts/measure_mac.m -o .venv/measure_mac
-.venv/measure_mac 'output/Jakeho 0.860'
-clang -fobjc-arc -O2 -framework Foundation -framework AppKit -framework CoreText scripts/check_code_mac.m -o .venv/check_code_mac
-.venv/check_code_mac 'output/Jakeho 0.860/Static'
-clang -fobjc-arc -fblocks -O2 -framework Foundation -framework AppKit -framework CoreText scripts/check_installed_mac.m -o .venv/check_installed_mac
-.venv/check_installed_mac 'output/Jakeho 0.860/Static'
+xcrun --sdk macosx clang -fobjc-arc -O2 -framework Foundation -framework AppKit -framework CoreText scripts/measure_mac.m -o .venv/measure_mac
+.venv/measure_mac 'output/Jakeho 0.870'
+xcrun --sdk macosx clang -fobjc-arc -O2 -framework Foundation -framework AppKit -framework CoreText scripts/check_code_mac.m -o .venv/check_code_mac
+.venv/check_code_mac 'output/Jakeho 0.870/Static'
+xcrun --sdk macosx clang -fobjc-arc -fblocks -O2 -framework Foundation -framework AppKit -framework CoreText scripts/check_installed_mac.m -o .venv/check_installed_mac
+.venv/check_installed_mac 'output/Jakeho 0.870/Static'
 ~~~
 
 ## 소스 파일과 라이선스
 
 | 파일 | 역할 |
 | --- | --- |
-| [Daily](sources/daily.py), [Formal](sources/formal.py) | 두 필체의 한글 자모 모양 정의 |
+| [Daily](sources/daily.py), [Formal](sources/formal.py) | 두 필체의 한글 자모와 기본 배치 정의 |
+| [Formal 한글](sources/formal_upright.py), [Formal 영문과 기호](sources/formal_roman.py) | 새로 그린 한글 자모와 영문자, 숫자, 문장 부호의 획 정의 |
+| [Upright](scripts/upright.py), [contours](scripts/contours.py) | 기존 글자 폭에 맞춰 새 도안을 배치하고 굵기별 곡선을 연결 |
 | [Latin](sources/latin.py), [Keyboard](sources/keyboard.py) | 영문자, 기호, 연산자를 그리는 펜의 경로 정의 |
 | [Lettering](scripts/lettering.py) | 글자 도안과 숫자 조합 |
 | [Geometry](scripts/geometry.py), [axes](scripts/axes.py), [spacing](scripts/spacing.py), [fitting](scripts/fitting.py) | 굵기에 따른 획의 변화 계산과 글자 배치 |

@@ -4,11 +4,13 @@ from zipfile import ZipFile
 from unicodedata import normalize
 
 import uharfbuzz as hb
+from fontTools.pens.areaPen import AreaPen
 from fontTools.ttLib.sfnt import calcChecksum
 from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 
 from PIL import ImageFont
 
+from sources.formal_roman import EXTRA, LATIN, MARKS
 from .build import VERSION, WIDTH, CELL, CODE_WEIGHTS, OUT, OUTPUT, load, output_path, verify_approved
 from .fitting import CELL as DRAWING_CELL, HANGUL
 from .fonts import all_operators
@@ -124,9 +126,43 @@ def check_code_pair():
     print('Code Bold draws heavier strokes with identical advances.',flush=True)
 
 
+def check_formal(vf, ops):
+    """Detect mismatched counters and strokes between the three named weights."""
+    class ContourAreas(AreaPen):
+        def __init__(self, glyphs):
+            super().__init__(glyphs)
+            self.areas = []
+
+        def _closePath(self):
+            super()._closePath()
+            self.areas.append(self.value)
+            self.value = 0
+
+    cm = vf.getBestCmap()
+    g = vf['glyf']
+    names = {part.glyphName for cp in KOREAN for part in g[cm[cp]].components}
+    names.update(cm[ord(c)] for c in LATIN | MARKS | EXTRA)
+    names.update(ops)
+    before = {}
+    for weight in (100, 250, 400, 550, 700):
+        glyphs = vf.getGlyphSet(location={'wght': weight})
+        for name in names:
+            pen = ContourAreas(glyphs)
+            glyphs[name].draw(pen)
+            assert -sum(pen.areas) > 0, (name, weight)
+            if name in before:
+                previous = before[name]
+                assert sum(pen.areas) < sum(previous), (name, weight)
+                assert all(a*b > 0 for a,b in zip(previous, pen.areas, strict=True)), (name, weight)
+            before[name] = pen.areas
+    print('Formal contour directions and ink growth checked at five weights.', flush=True)
+
+
 def check_prose(family):
     vf,h=read(family,None)
     ops=all_operators(vf,output_path(family).read_bytes())
+    if family == 'Formal':
+        check_formal(vf, ops)
     advances=[h.get_glyph_h_advance(i) for i in range(len(vf.getGlyphOrder()))]
     assert len(set(WIDTH[c] for c in digits))>=8
     assert width(h,'iiii')<width(h,'oooo')<width(h,'WWWW')
@@ -140,6 +176,14 @@ def check_prose(family):
         check_layout(sf,sh,False,ops)
         m=sf.getBestCmap()
         assert m==vf.getBestCmap()
+        if family == 'Formal':
+            g=sf['glyf']
+            assert sf['OS/2'].sxHeight==g[m[ord('x')]].yMax
+            assert sf['OS/2'].sCapHeight==g[m[ord('H')]].yMax==g[m[ord('1')]].yMax
+            # All 588 syllables beginning with ㅇ share the same drawing.
+            shared = set.intersection(*({c.glyphName for c in g[m[cp]].components}
+                                        for cp in range(ord('아'),ord('자'))))
+            assert len(shared) == 1
         assert all(sf['hmtx'][m[cp]][0]==HANGUL for cp in KOREAN)
         assert all(shaped(sh,s)==shaped(h,s) for s in SAMPLES)
         fixed=instantiateVariableFont(load(output_path(family)),{'wght':weight},inplace=True,
