@@ -11,6 +11,7 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from . import masters, upright
 from .axes import VERSION
 from .fitting import CELL as DRAWING_CELL, HANGUL
+from .formal_weights import install_hangul
 from .spacing import decode
 from .fonts import all_operators
 from .lettering import ROOT, STYLES, WEIGHTS, KOREAN, shaped
@@ -202,9 +203,12 @@ def build_text(family, data, variable):
             upright.remove_spare_parts(font, unused)
     for w, face in faces.items():
         label(face, family, w)
-        face.save(output_path(family,w))
     masters.fit_variable(vf, faces, targets)
     label(vf, family)
+    if family == 'Formal':
+        install_hangul(faces, vf)
+    for w, face in faces.items():
+        face.save(output_path(family,w))
     vf.save(output_path(family))
     print('Jakeho', family, 'static and variable fonts built',flush=True)
 

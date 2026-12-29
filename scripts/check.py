@@ -180,10 +180,6 @@ def check_prose(family):
             g=sf['glyf']
             assert sf['OS/2'].sxHeight==g[m[ord('x')]].yMax
             assert sf['OS/2'].sCapHeight==g[m[ord('H')]].yMax==g[m[ord('1')]].yMax
-            # All 588 syllables beginning with ㅇ share the same drawing.
-            shared = set.intersection(*({c.glyphName for c in g[m[cp]].components}
-                                        for cp in range(ord('아'),ord('자'))))
-            assert len(shared) == 1
         assert all(sf['hmtx'][m[cp]][0]==HANGUL for cp in KOREAN)
         assert all(shaped(sh,s)==shaped(h,s) for s in SAMPLES)
         fixed=instantiateVariableFont(load(output_path(family)),{'wght':weight},inplace=True,

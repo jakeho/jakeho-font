@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 from .lettering import WEIGHTS, assemble
 from .geometry import geometry
 
-VERSION = '0.870'
+VERSION = '0.874'
 DEFAULTS = dict(wght=400, wdth=98, KWDH=90, KSPC=-100)
 
 # The drawing origin is a control point in the design space. Keep these

@@ -66,11 +66,11 @@ def path(line):
     return p
 
 
-def pen_ends(center, tip):
-    """Slightly softer on one side, as the fountain pen lifts off the paper.
+def pen_ends(center, tip, softness):
+    """Shape free ends from square (0) to the original pen lift (1).
 
     Each cap extends half a stroke along the tangent, the same as a square
-    cap. Only the free ends get this treatment. Corners stay upright.
+    cap. One side rounds a little more than the other.
     """
     caps = pathops.Path()
     pen = caps.getPen()
@@ -87,10 +87,10 @@ def pen_ends(center, tip):
                     end[1] + along * dy + across * dx)
 
         pen.moveTo(pt(-.06, .5))
-        pen.lineTo(pt(.23, .5))
-        pen.qCurveTo(pt(.50, .50), pt(.50, .19))
-        pen.qCurveTo(pt(.50, -.05), pt(.46, -.33))
-        pen.qCurveTo(pt(.44, -.50), pt(.30, -.50))
+        pen.lineTo(pt(.50 - .27 * softness, .50))
+        pen.qCurveTo(pt(.50, .50), pt(.50, .50 - .31 * softness))
+        pen.qCurveTo(pt(.50, -.05), pt(.50 - .04 * softness, -.50 + .17 * softness))
+        pen.qCurveTo(pt(.50 - .06 * softness, -.50), pt(.50 - .20 * softness, -.50))
         pen.lineTo(pt(-.06, -.5))
         pen.closePath()
 
@@ -106,7 +106,7 @@ def pen_ends(center, tip):
     return caps
 
 
-def draw(p, width, height, tip, down=False, trim=None, rounded=False):
+def draw(p, width, height, tip, down=False, trim=None, rounded=False, *, end_softness=1):
     """Fit the centre line before stroking to avoid stretching the nib."""
     x0, y0, x1, y1 = p.bounds
     sx = max(1, width - tip) / max(1, x1 - x0)
@@ -114,8 +114,8 @@ def draw(p, width, height, tip, down=False, trim=None, rounded=False):
     contrast = .91 if down else .95
     sy = max(1, height - tip * contrast) / max(1, y1 - y0)
     p = p.transform(scaleX=sx, scaleY=(-sy if down else sy) / contrast)
-    ends = None if rounded else pen_ends(p, tip)
     cap = pathops.LineCap.ROUND_CAP if rounded else pathops.LineCap.BUTT_CAP
+    ends = None if rounded else pen_ends(p, tip, end_softness)
     p.stroke(tip, cap, pathops.LineJoin.MITER_JOIN, 5 if trim else 1.65)
     p.convertConicsToQuads(.35)
     p.simplify(clockwise=True)

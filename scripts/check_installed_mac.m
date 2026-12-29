@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
                 BOOL mono=(CTFontGetSymbolicTraits(ct)&kCTFontTraitMonoSpace)!=0;
                 BOOL fixed=([fm traitsOfFont:native]&NSFixedPitchFontMask)!=0;
                 BOOL ok=([native.fontName isEqual:ps] && [native.familyName isEqual:family] &&
-                    [version isEqual:@"Version 0.870"] && [url.path isEqual:installed] &&
+                    [version isEqual:@"Version 0.874"] && [url.path isEqual:installed] &&
                     [members filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NSArray *row, NSDictionary *vars) {
                         return [row[0] isEqual:ps] && [row[1] isEqual:weight];
                     }]].count==1 && same && !axes.count && code==mono && code==native.isFixedPitch && code==fixed);
