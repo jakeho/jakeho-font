@@ -2,21 +2,19 @@
 
 **English** · [한국어](README.ko.md)
 
-Jakeho is a family of Korean fonts drawn from fountain pen handwriting. **Daily** captures quick notes, **Formal** draws on a handwritten paragraph with larger final consonants and firmer corners, and **Code** brings Daily to a fixed grid for programming. All three cover the 11,172 modern Hangul syllables.
+## So, what is this?
+
+Jakeho is a family of Korean fonts based on my fountain pen handwriting. **Daily** captures how I write when I’m jotting down notes. **Formal** shows what my handwriting looks like when I slow down and write neatly. **Code** fits Daily’s letterforms to a fixed-width grid to make code easier to read. All three cover the 11,172 modern Hangul syllables.
 
 [Download 0.874](https://github.com/jakeho/jakeho-font/releases/tag/0.874) · [SIL Open Font License 1.1](LICENSE) · [Build from source](#rebuild-and-verify)
 
 ![Jakeho Daily and Formal in English and Korean, with handwritten numbers](output/Jakeho%200.874/Screenshots/Letters.png)
 
-## Choose a download
+## Who did I think would use this font?
 
-| Package | Contents |
-| --- | --- |
-| [Static ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Static.zip) | All eight faces. Choose this for the complete set. |
-| [Code ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Code.zip) | Jakeho Code Regular and Bold. Both are also in the Static ZIP. |
-| [Variable ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Variable.zip) | Daily and Formal with continuous weight adjustment from 100 to 700. Add the Code ZIP if you also want the monospaced family. |
+In July 2026, I entered Kyobo Mungo’s handwriting competition with a pretty unremarkable sample of my handwriting and came away empty-handed. The first-place winner would have their handwriting turned into a font. I entered because I wanted a font made from my own handwriting.
 
-Unzip your download, install the TTF files and reopen your apps. Keep one active copy of each family. For Daily and Formal, choose either static or variable fonts. If an app shows the same weight for every selection, try the static files.
+These days, anyone can turn their handwriting into a font pretty easily. So I used Astra to make Jakeho from the same handwriting that came nowhere near first place.
 
 ## Families
 
@@ -37,7 +35,19 @@ Daily and Formal keep the same text widths across weights. Jakeho Code uses the 
 
 </details>
 
-## Rebuild and verify
+### Downloads and installation
+
+| Package | Contents |
+| --- | --- |
+| [Static ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Static.zip) | All eight faces. Choose this for the complete set. |
+| [Code ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Code.zip) | Jakeho Code Regular and Bold. Both are also in the Static ZIP. |
+| [Variable ZIP](https://github.com/jakeho/jakeho-font/releases/download/0.874/Jakeho-0.874-Variable.zip) | Daily and Formal with continuous weight adjustment from 100 to 700. Add the Code ZIP if you also want the monospaced family. |
+
+Unzip your download, install the TTF files and reopen your apps. Keep one active copy of each family. For Daily and Formal, choose either static or variable fonts. If an app shows the same weight for every selection, try the static files.
+
+## Build and other details
+
+### Rebuild and verify
 
 Run from the project root with Python 3.12 and the [pinned dependencies](requirements.txt). The build uses the editable drawings and the supporting font in `sources/`. It creates the intermediate masters in memory and writes the fonts and three release ZIPs to `output/`. The build needs no installed fonts or previous releases.
 
@@ -54,7 +64,7 @@ The checks cover all 11,172 Hangul syllables, the 112 operator forms, D2Coding a
 (cd 'output/Jakeho 0.874' && shasum -a 256 -c ../../scripts/approved-0.874.sha256)
 ~~~
 
-## Optional checks on macOS
+### Optional checks on macOS
 
 Use Chrome, Node.js and Playwright to regenerate the four specimen images. Add `--installed` to check name-based lookup and compare rendered widths and ink coverage with the installed static files.
 
@@ -74,11 +84,11 @@ xcrun --sdk macosx clang -fobjc-arc -fblocks -O2 -framework Foundation -framewor
 .venv/check_installed_mac 'output/Jakeho 0.874/Static'
 ~~~
 
-## Sources and license
+### Source files
 
 [Daily](sources/daily.py) and [Formal](sources/formal.py) define the original Hangul spacing and proportions. Formal uses [redrawn Hangul](sources/formal_hangul.py) and [Latin, numerals and punctuation](sources/formal_roman.py). [Upright](scripts/upright.py) builds the 0.870 drawings on the existing text widths, and [Formal weights](scripts/formal_weights.py) applies the new Hangul to the static and variable masters. [Contours](scripts/contours.py) matches curves across weights. [Latin](sources/latin.py) and [Keyboard](sources/keyboard.py) contain the pen paths for letters, symbols and operators. [Lettering](scripts/lettering.py) assembles the drawings and digits. [Geometry](scripts/geometry.py), [axes](scripts/axes.py), [spacing](scripts/spacing.py) and [fitting](scripts/fitting.py) control stroke interpolation and placement. [Fonts](scripts/fonts.py) and [masters](scripts/masters.py) build the common drawings in memory. [Build](scripts/build.py) applies the proportional spacing and code grid and packages the release. [Check](scripts/check.py) verifies all three families, their license metadata and package contents.
 
-### License and redistribution
+## License
 
 The Jakeho Font Software is licensed under the [SIL Open Font License 1.1](LICENSE). It includes the Daily, Formal and Code font files, the editable glyph sources in `sources/`, the font build, test and proof scripts in `scripts/`, the build manifest and the project documentation. External tools and dependencies retain their own licenses.
 
