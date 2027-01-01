@@ -40,9 +40,9 @@ STROKES = {
     'ㅑ': 'M6 0 L5 43 L12 100 M5 34 L100 30 M7 62 L97 57',
     'ㅒ': 'M5 1 L5 47 L10 96 M5 33 L96 29 M6 62 L97 57 M94 0 L100 100',
     'ㅓ': 'M0 48 L93 44 M94 0 L92 45 L100 100',
-    'ㅔ': 'M-17 48 L20 45 M25 3 L28 97 M94 0 L100 100',
+    'ㅔ': 'M-17 48 L16 45 M21 3 L24 97 M94 0 L100 100',
     'ㅕ': 'M0 35 L93 30 M4 64 L94 59 M94 0 L92 46 L100 100',
-    'ㅖ': 'M-17 35 L20 31 M-14 63 L21 59 M25 3 L28 97 M94 0 L100 100',
+    'ㅖ': 'M-17 35 L16 31 M-14 63 L17 59 M21 3 L24 97 M94 0 L100 100',
     'ㅗ': 'M0 99 Q44 98 100 92 M53 0 L52 96',
     'ㅛ': 'M0 99 Q45 98 100 92 M38 2 L36 96 M67 0 L66 94',
     'ㅜ': 'M0 7 Q45 8 100 1 M56 6 L59 100',
@@ -53,9 +53,9 @@ STROKES = {
 
 DOUBLED = dict(zip(DOUBLE, ('ㄱㄱ', 'ㄷㄷ', 'ㅂㅂ', 'ㅅㅅ', 'ㅈㅈ')))
 CLUSTERS = {**DOUBLED, **PAIRS}
-BRANCH_EXTENSION = 34
+# Give ㅔ and ㅖ enough width for their left branches and two full-weight stems.
 SIDE_WIDTH = {'ㅏ': 190, 'ㅐ': 239, 'ㅑ': 192, 'ㅒ': 243, 'ㅓ': 192,
-              'ㅔ': 254 + BRANCH_EXTENSION, 'ㅕ': 194, 'ㅖ': 258 + BRANCH_EXTENSION, 'ㅣ': 85}
+              'ㅔ': 320, 'ㅕ': 194, 'ㅖ': 324, 'ㅣ': 85}
 TALL_FINALS = 'ㄹㄺㄻㄼㄽㄾㄿㅀㅊㅌㅎ'
 FINAL_WIDTH = {'ㄹ': 418, 'ㅁ': 426, 'ㅇ': 370, 'ㅊ': 486, 'ㅎ': 394, 'ㄲ': 538, 'ㅆ': 548}
 
@@ -73,10 +73,7 @@ def stroke_tip(letter, width, height, tip):
         return min(tip, round(height * .245), round(width * .30))
     if letter in 'ㅊㅎ':
         return min(tip, round(height * .183))
-    if letter in 'ㅔㅖ':
-        # The extra width belongs to the branches and leaves the nib size alone.
-        return min(tip, round((width - BRANCH_EXTENSION) * .22))
-    if letter in 'ㅍㅐㅒ':
+    if letter == 'ㅍ':
         return min(tip, round(width * .205))
     return tip
 
@@ -109,8 +106,8 @@ def layout(cp, advance):
             bar, side = MIXED[letter]
             width = SIDE_WIDTH[side]
             gap = 70
-            bar_width = 652 - width - gap
-            x = (advance - 652) // 2
+            bar_width = max(294, 652 - width - gap)
+            x = (advance - bar_width - gap - width) // 2
             part(bar, x, 474, bar_width, 73 if bar == 'ㅡ' else 174)
             part(side, x + bar_width + gap, 55, width, 648)
         elif letter in STACK:
@@ -170,6 +167,8 @@ def layout(cp, advance):
             head_height -= 27
         head_height = min(head_height, side_height - 28)
         gap = 68 if vowel in 'ㅏㅐㅑㅒㅣ' else 64
+        if vowel in 'ㅔㅖ':
+            gap = 50
         x = (advance - head_width - gap - side_width) // 2
         rise = 29 if closed else 50
         head_y = max(11, (side_height - head_height) // 2 - rise)

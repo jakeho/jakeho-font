@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const {readFileSync,mkdirSync}=require('node:fs');
 const assert=require('node:assert/strict');
-const version='0.875', out='output/Jakeho '+version, dir=out+'/Screenshots';
+const version='0.876', out='output/Jakeho '+version, dir=out+'/Screenshots';
 const renderDir=process.argv.includes('--check')?'tmp':dir;
 const fonts={D2:'sources/D2CodingLigature.ttf',Code:out+'/Static/JakehoCode-Regular.ttf',
  CodeBold:out+'/Static/JakehoCode-Bold.ttf'};
