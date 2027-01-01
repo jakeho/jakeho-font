@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 from .lettering import WEIGHTS, assemble
 from .geometry import geometry
 
-VERSION = '0.876'
+VERSION = '0.877'
 DEFAULTS = dict(wght=400, wdth=98, KWDH=90, KSPC=-100)
 
 # The drawing origin is a control point in the design space. Keep these
@@ -38,7 +38,8 @@ def describe(f, style, weight, vf):
              16: family, 17: inst}
     if vf:names[25]=ps
     table=f['name']
-    table.names=[n for n in table.names if n.nameID not in {*names,20,21,22,25}]
+    # The inherited Designer and Designer URL describe D2Coding.
+    table.names=[n for n in table.names if n.nameID not in {*names,9,12,20,21,22,25}]
     for k,v in names.items():
         table.setName(v,k,3,1,1033)
         if k in (1,2,4,16,17):table.setName(v,k,3,1,1042)

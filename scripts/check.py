@@ -42,9 +42,11 @@ def read(family,weight):
     assert n.getDebugName(6)=='Jakeho'+family+'-'+label
     assert 'NAVER' in n.getDebugName(0) and 'Open Font License' in n.getDebugName(13)
     assert n.getDebugName(3)==VERSION+';NONE;Jakeho'+family+'-'+label
+    assert all(rec.toUnicode()=='Version '+VERSION for rec in n.names if rec.nameID==5)
+    assert all(rec.nameID not in (9,12) for rec in n.names)
     assert all(rec.toUnicode()=='Jakeho '+family for rec in n.names if rec.nameID in (1,16))
     assert all(rec.toUnicode()==label for rec in n.names if rec.nameID in (2,17))
-    assert round(f['head'].fontRevision,3)==float(VERSION)
+    assert abs(f['head'].fontRevision-float(VERSION))<=0.5/65536
     assert f['OS/2'].usWeightClass==(weight or 400)
     assert f['post'].isFixedPitch==(family=='Code')
     assert (f['OS/2'].panose.bProportion==9)==(family=='Code')
