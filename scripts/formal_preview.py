@@ -7,18 +7,20 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 from sources.formal_hangul import component, layout
+from .axes import VERSION
 from .lettering import KOREAN, ROOT
 
 
 BASE = ROOT / 'output/Jakeho 0.870/Static/JakehoFormal-Regular.ttf'
 FILENAME = 'JakehoFormalPreview-Regular.ttf'
-VERSION = '0.876'
 
 
 def rename(font):
     family = 'Jakeho Formal Preview'
     postscript = 'JakehoFormalPreview-Regular'
     name = font['name']
+    name.removeNames(nameID=9)
+    name.removeNames(nameID=12)
     labels = {
         1: family,
         3: f'{VERSION};NONE;{postscript}',

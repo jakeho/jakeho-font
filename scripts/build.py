@@ -260,6 +260,9 @@ def package():
         if kind=='Static':
             info+='Both Code weights use the D2Coding grid. Enable liga and calt\n'
             info+='for coding ligatures and cv01 for a dotted zero.\n'
+        info+='\nOn macOS, choose Replace when Font Book finds an earlier Jakeho copy.\n'
+        info+='If the old version still appears, choose File > Resolve Duplicates,\n'
+        info+=f'then Resolve Manually and keep Version {VERSION}.\n'
         info+='\nIncludes NAVER D2 Coding Ligature material. Keep the copyright notices\nand SIL Open Font License with these fonts when sharing them.\n'
         items={p.name:p.read_bytes() for p in fonts}
         items.update({'OFL.txt':license_data, 'README.txt':info.encode()})
