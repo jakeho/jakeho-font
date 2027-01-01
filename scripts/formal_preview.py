@@ -12,7 +12,7 @@ from .lettering import KOREAN, ROOT
 
 BASE = ROOT / 'output/Jakeho 0.870/Static/JakehoFormal-Regular.ttf'
 FILENAME = 'JakehoFormalPreview-Regular.ttf'
-VERSION = '0.874'
+VERSION = '0.875'
 
 
 def rename(font):
